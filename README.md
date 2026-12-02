@@ -5,6 +5,30 @@
 A production-ready NLP sentiment-analysis application using
 DistilBERT and Streamlit.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+  N1["Labeled IMDb reviews"]
+  N2["TF-IDF baseline"]
+  N3["Compare evaluation"]
+  N4["Tokenize and fine-tune DistilBERT"]
+  N5["Saved model and tokenizer"]
+  N6["Streamlit review input"]
+  N7["Inference"]
+  N8["Sentiment and confidence"]
+  N1 --> N2
+  N2 --> N3
+  N1 --> N4
+  N4 --> N3
+  N4 --> N5
+  N6 --> N7
+  N5 --> N7
+  N7 --> N8
+```
+
+Offline model comparison and interactive inference share the selected DistilBERT artifacts.
+
 ## Project Overview
 
 This project develops and evaluates multiple approaches to binary
