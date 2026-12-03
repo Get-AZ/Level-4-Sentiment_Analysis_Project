@@ -7,24 +7,7 @@ DistilBERT and Streamlit.
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Start with labeled IMDb movie reviews**
-The project uses reviews with positive or negative labels to compare two approaches.`"]
-  N2["`**Train a TF-IDF logistic regression baseline**
-The baseline converts review text to TF-IDF features before classification.`"]
-  N3["`**Compare both models on sentiment metrics**
-The project measures classification performance and retains DistilBERT.`"]
-  N4["`**Fine-tune DistilBERT on review text**
-The transformer tokenizer prepares the reviews for fine-tuning.`"]
-  N5["`**Predict sentiment in Streamlit**
-The saved model and tokenizer score new reviews and display sentiment labels with confidence.`"]
-  N1 --> N2
-  N2 --> N3
-  N1 --> N4
-  N4 --> N3
-  N3 --> N5
-```
+![Level 4 Sentiment Analysis Project system architecture](docs/readme-system-architecture.svg)
 
 Offline evaluation compares the classical TF-IDF baseline and the fine-tuned transformer. The Streamlit app applies the saved tokenizer and model to new reviews. Confidence analysis reports coverage and accuracy at a chosen threshold.
 
