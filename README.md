@@ -7,9 +7,27 @@ DistilBERT and Streamlit.
 
 ## System Architecture
 
-![Level 4 Sentiment Analysis Project system architecture](docs/readme-system-architecture.svg)
+```mermaid
+flowchart TD
+  N1["Labeled IMDb reviews"]
+  N2["TF-IDF baseline"]
+  N3["Compare evaluation"]
+  N4["Tokenize and fine-tune DistilBERT"]
+  N5["Saved model and tokenizer"]
+  N6["Streamlit review input"]
+  N7["Inference"]
+  N8["Sentiment and confidence"]
+  N1 --> N2
+  N2 --> N3
+  N1 --> N4
+  N4 --> N3
+  N4 --> N5
+  N6 --> N7
+  N5 --> N7
+  N7 --> N8
+```
 
-Offline evaluation compares the classical TF-IDF baseline and the fine-tuned transformer. The Streamlit app applies the saved tokenizer and model to new reviews. Confidence analysis reports coverage and accuracy at a chosen threshold.
+Offline model comparison and interactive inference share the selected DistilBERT artifacts.
 
 ## Project Overview
 
