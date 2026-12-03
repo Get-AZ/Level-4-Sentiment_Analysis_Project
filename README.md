@@ -9,25 +9,25 @@ DistilBERT and Streamlit.
 
 ```mermaid
 flowchart TD
-  N1["Labeled IMDb reviews"]
-  N2["TF-IDF baseline"]
-  N3["Compare evaluation"]
-  N4["Tokenize and fine-tune DistilBERT"]
-  N5["Saved model and tokenizer"]
-  N6["Streamlit review input"]
-  N7["Inference"]
-  N8["Sentiment and confidence"]
+  N1["Labeled IMDb movie reviews"]
+  N2["Train a TF-IDF logistic regression baseline"]
+  N3["Compare classification metrics"]
+  N4["Tokenize reviews and fine-tune DistilBERT"]
+  N5["Retain the DistilBERT model and tokenizer"]
+  N6["Enter a review or submit a batch in Streamlit"]
+  N7["Tokenize and classify new reviews"]
+  N8["Display sentiment labels and confidence scores"]
   N1 --> N2
   N2 --> N3
   N1 --> N4
   N4 --> N3
-  N4 --> N5
+  N3 --> N5
   N6 --> N7
-  N5 --> N7
   N7 --> N8
+  N5 --> N7
 ```
 
-Offline model comparison and interactive inference share the selected DistilBERT artifacts.
+Offline evaluation compares the classical TF-IDF baseline and the fine-tuned transformer. The Streamlit app applies the saved tokenizer and model to new reviews. Confidence analysis reports coverage and accuracy at a chosen threshold.
 
 ## Project Overview
 
